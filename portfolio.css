@@ -1,405 +1,595 @@
+/* =========================================
+   DESIGN SYSTEM TOKENS (Tu Identidad Oficial)
+   ========================================= */
+:root {
+  --bg-base: #121418;
+  --bg-card: #1C2027;
+  --bg-card-hover: #222730;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-accent: rgba(7, 139, 229, 0.45);
+
+  --brand-blue: #078BE5;
+  --brand-copper: #E07553;
+  --brand-sand: #D2A77A;
+
+  --text-primary: #EAEAEA;
+  --text-secondary: #A6B0BD;
+  --text-muted: #7C8796;
+
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+
+  --radius-card: 24px;
+  --radius-btn: 12px;
+  --max-width: 1180px;
+}
+
+/* RESET Y BASE */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background-color: #121418; 
-  color: #EAEAEA;
-  font-family: 'Playfair Display', serif; 
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
-
-.navbar {
-  display: flex;
-  justify-content: space-between; 
-  align-items: center;           
-  background-color: #121418;  
-  width: 100%;   
-  max-width: 1400px;    /* <-- 1. Mismo ancho máximo que la cuadrícula */
-  margin: 0 auto;   
-  padding: 30px 50px;        
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-
-.logo img {
-  height: 150px;  
-  width: auto;
+img {
+  max-width: 100%;
   display: block;
 }
 
-/* 2. Estilo del Nombre del Centro */
-.brand h1 {
-  font-family:'Playfair Display', serif; 
-  font-size: 40px;        /* Tamaño del texto del centro */
-  font-weight: 400;
-  letter-spacing: 1.5px;      /* Espacio entre letras para elegancia */
-  color: #EAEAEA;
-  text-transform: uppercase;
-  text-align: center;
-  white-space: nowrap;
+/* =========================================
+   HEADER / NAVBAR
+   ========================================= */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 18px 32px;
+  background-color: rgba(18, 20, 24, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
-/* 3. Estilo del Menú de Navegación */
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-img {
+  height: 54px;
+  width: auto;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  color: var(--text-primary);
+}
+
 .nav-links ul {
   display: flex;
-  list-style: none; /* Le quita los puntos a la lista <ul> */
-  gap: 12px;        /* Espacio horizontal entre cada enlace */
+  align-items: center;
+  list-style: none;
+  gap: 28px;
 }
 
 .nav-links a {
-  text-decoration: none;        /* Quita la línea de subrayado */
-  color: #EAEAEA;               /* Color gris claro de los enlaces */
-  font-family: 'Playfair Display', serif;
-  font-size: 16px;            /* Tamaño de letra del menú */
-  letter-spacing: 2px;          /* Espaciado de letras */
-  transition: color 0.3s ease;  /* Transición suave cuando pasas el mouse */
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1.4px;
+  color: var(--text-secondary);
+  transition: color 0.25s ease;
 }
 
-/* Efecto al pasar el cursor (Hover) */
 .nav-links a:hover {
-  color: #ffffff; /* Se vuelve blanco brillante */
-}
-.grid-container {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr); /* 4 columnas iguales */
-  gap: 24px;                             /* Separación entre tarjetas */
-  padding: 10px 50px 60px 50px;          /* Espaciado interno general */
-  max-width: 1400px;
-  margin: 0 auto;                        /* Centra todo en la pantalla */
+  color: var(--text-primary);
 }
 
-/* Estilo general para todas las tarjetas */
-.card {
-  background-color: #23272f;             /* Color grisáceo/azulado de las cajas */
-  border-radius: 24px;                   /* Esquinas redondeadas */
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;        /* Imagen arriba y título al fondo */
-  align-items: center;
-  transition: transform 0.3s ease;       /* Animación suave al pasar el mouse */
-  cursor: pointer;
-  text-decoration: none; 
-  color: inherit;
+.nav-links a.nav-cta {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--brand-copper);
+  color: var(--text-primary);
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-.card:hover {
-  transform: translateY(-4px);           /* Pequeño salto hacia arriba al pasar el mouse */
+.nav-links a.nav-cta:hover {
+  background-color: var(--brand-copper);
+  color: #121418;
 }
 
-/* Imágenes dentro de cada tarjeta */
-.card-img {
-  max-width: 100%;
-  height: auto;
-  max-height: 140px;      /* <-- Límite de altura para que no estire las tarjetas normales */
-  object-fit: contain;
-  margin: auto 0;                      /* Centra verticalmente la imagen */
-}
-
-/* Títulos de las tarjetas */
-.card-title {
-  width: 100%;
-  text-align: left;
-  font-family: 'Playfair Display', serif;
-  font-size: 16px;
-  color: #EAEAEA;
-  margin-top: 15px;
-  line-height: 1.3;
-}
-
-/* --- TAMAÑO Y POSICIÓN DE CADA TARJETA --- */
-
-/* 1. Tarjeta Laptop: ocupa 2 columnas y 2 filas */
-.card-laptop {
-  grid-column: 1 / 3;
-  grid-row: 1 / 3;
-  min-height: 400px;
-}
-
-/* 2 y 3. Tarjetas pequeñas arriba a la derecha */
-.card-copywriter {
-  grid-column: 3;
-  grid-row: 1;
-  min-height: 230px;
-}
-
-.card-literario {
-  grid-column: 4;
-  grid-row: 1;
-  min-height: 230px;
-}
-
-/* 4. Pichinguitos: ocupa 2 columnas a la derecha */
-.card-pichinguitos {
-  grid-column: 3 / 5;
-  grid-row: 2;
-  min-height: 230px;
-}
-
-/* 5. Laboratorio IA: ocupa 3 columnas abajo */
-.card-ia {
-  grid-column: 1 / 4;
-  grid-row: 3;
-  min-height: 260px;
-}
-
-/* 6. Sobre mí: ocupa la última columna abajo */
-.card-sobre-mi {
-  grid-column: 4;
-  grid-row: 3;
-  min-height: 260px;
-  }
-
-  .footer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;     /* Centra los íconos y el texto horizontalmente */
-  justify-content: center;
-  padding: 40px 20px 60px 20px;
-  gap: 20px;               /* Espacio entre los íconos y el texto de copyright */
-}
-
-/* Contenedor de íconos */
-.social-icons {
-  display: flex;
-  gap: 24px;               /* Separación entre cada ícono */
-  align-items: center;
-}
-
-/* Estilo de cada ícono */
-.social-icons a {
-  color: #EAEAEA;          /* Color claro de los íconos */
-  font-size: 24px;         /* Tamaño de los íconos */
-  text-decoration: none;
-  transition: color 0.3s ease, transform 0.2s ease;
-}
-
-/* Efecto al pasar el mouse por encima */
-.social-icons a:hover {
-  color: #ffffff;
-  transform: translateY(-3px); /* Se elevan ligeramente */
-} 
-
-/* Texto de copyright */
-.copyright {
-  font-family: 'Playfair Display', serif;
-  font-size: 15px;
-  color: #EAEAEA;
-  letter-spacing: 0.5px;
-}
 .menu-toggle {
   display: none;
-  color: #EAEAEA;
-  font-size: 26px;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: 24px;
   cursor: pointer;
 }
 
 /* =========================================
-   PÁGINA INTERNA: PRODUCT DESIGN & UI/UX
+   CONTENEDOR PRINCIPAL
    ========================================= */
-
-/* Texto introductorio */
-.intro-section {
-  max-width: 950px;
-  margin: 10px auto 40px auto;
-  padding: 0 20px;
-  text-align: center;
-}
-
-.intro-text {
-  font-family: 'Plus Jakarta Sans', sans-serif; 
-  font-size: 20px;
-  line-height: 1.6;
-  color: #EAEAEA;
-}
-
-/* Cuadrícula 2x2 */
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr); /* 2 columnas iguales */
-  gap: 24px;
+.main-wrapper {
   width: 100%;
-  max-width: 1400px;
+  max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 50px 60px 50px;
+  padding: 0 32px;
 }
 
-/* Tarjeta de proyecto */
-.project-card {
-  background-color: #23272f;
-  border-radius: 24px;
-  padding: 30px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 440px;
-  transition: transform 0.3s ease;
+.section-block {
+  padding: 64px 0;
 }
 
-.project-card:hover {
-  transform: translateY(-4px);
+.section-header {
+  margin-bottom: 32px;
 }
 
-/* Tarjetas vacías (placeholders) */
-.project-card.placeholder {
-  background-color: #23272f;
-  min-height: 440px;
-}
-
-/* Contenedor de la imagen mockup */
-.project-img-box {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.project-img {
-  max-width: 100%;
-  height: auto;
-  max-height: 220px;
-  object-fit: contain;
-}
-
-/* Textos dentro de la tarjeta */
-.project-info h3 {
-  font-family: 'Playfair Display', sans-serif;
+.section-tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 12px;
   font-weight: 600;
-  color: #ffffff;
+  letter-spacing: 2px;
+  color: var(--brand-sand);
+  text-transform: uppercase;
   margin-bottom: 10px;
 }
 
-.project-info p {
-  font-family: 'Plus Jakarta Sans', sans-serif; 
-  font-size: 26px;
-  font-size: 16px;
-  line-height: 1.5;
-  color: #EAEAEA;
+.section-header h2 {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+/* =========================================
+   1. HERO SECTION
+   ========================================= */
+.hero {
+  padding: 84px 0 64px 0;
+  max-width: 820px;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--brand-blue);
   margin-bottom: 18px;
 }
 
-/* Botoncitos de etiquetas (Tags) */
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(34px, 5vw, 56px);
+  font-weight: 400;
+  line-height: 1.15;
+  color: #FFFFFF;
+  margin-bottom: 24px;
+}
+
+.hero-subtitle {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: 680px;
+  margin-bottom: 36px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* BOTONES */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: var(--radius-btn);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  transition: transform 0.2s ease, background-color 0.25s ease, border-color 0.25s ease;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: var(--brand-copper);
+  color: #121418;
+}
+
+.btn-primary:hover {
+  background-color: #eb8565;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+.btn-secondary:hover {
+  border-color: var(--brand-blue);
+  background-color: rgba(7, 139, 229, 0.08);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   2. PROYECTO DESTACADO (Tarjeta Horizontal)
+   ========================================= */
+.featured-card {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 40px;
+  transition: border-color 0.3s ease;
+}
+
+.featured-card:hover {
+  border-color: var(--border-accent);
+}
+
+.featured-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at center, rgba(7, 139, 229, 0.08), transparent 70%);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.featured-img {
+  max-height: 320px;
+  width: auto;
+  object-fit: contain;
+}
+
+.featured-content h3 {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 400;
+  color: #FFFFFF;
+  margin-bottom: 16px;
+}
+
+.featured-content p {
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* TAGS */
 .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 15px;
+  margin-bottom: 18px;
 }
 
 .tag {
-  background-color: #1a1d24;
-  color: #e07a5f;              /* Color naranja/coral sutil como tu diseño */
-  font-family:'Plus Jakarta Sans', sans-serif; 
-  font-size: 14px;
+  background-color: rgba(224, 117, 83, 0.1);
+  color: var(--brand-copper);
+  font-size: 13px;
+  font-weight: 500;
   padding: 6px 14px;
-  border-radius: 20px;
-  border: 1px solid rgba(224, 122, 95, 0.2);
+  border-radius: 999px;
+  border: 1px solid rgba(224, 117, 83, 0.22);
 }
 
-/* Enlace "Ver caso de estudio" */
-.case-study-link {
-  display: block;
-  text-align: right;
-  font-family: 'Playfair Display', serif;
+.tag-neutral {
+  background-color: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+/* =========================================
+   3. BENTO DE 3 COLUMNAS (Capacidades)
+   ========================================= */
+.bento-3col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.bento-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 32px;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.bento-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-accent);
+}
+
+.card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: rgba(7, 139, 229, 0.12);
+  color: var(--brand-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.bento-card h3 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 400;
+  color: #FFFFFF;
+  margin-bottom: 12px;
+}
+
+.bento-card p {
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+/* =========================================
+   4. SOBRE MÍ (Bento Card 2 Columnas)
+   ========================================= */
+.about-card {
+  display: grid;
+  grid-template-columns: 1.5fr 0.7fr;
+  gap: 40px;
+  align-items: center;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 44px;
+}
+
+.about-text h3 {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 400;
+  color: #FFFFFF;
+  margin-bottom: 18px;
+}
+
+.about-text p {
   font-size: 16px;
-  color: #cfd2d8;
-  text-decoration: none;
-  transition: color 0.3s ease;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
 }
 
-.case-study-link:hover {
-  color: #ffffff;
+.skills-row {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.skill-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--brand-sand);
+  margin-bottom: 10px;
+}
+
+.skills-row .tags {
+  margin-bottom: 0;
+}
+
+.about-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.chess-img {
+  max-height: 290px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.6));
+}
+
+/* =========================================
+   5. CONTACTO Y FOOTER
+   ========================================= */
+.contact-card {
+  background: linear-gradient(145deg, #1C2027 0%, #151920 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 56px 32px;
+  text-align: center;
+  margin: 40px 0 20px 0;
+}
+
+.contact-card h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 400;
+  color: #FFFFFF;
+  margin-bottom: 14px;
+}
+
+.contact-card p {
+  font-size: 16px;
+  color: var(--text-secondary);
+  max-width: 540px;
+  margin: 0 auto 30px auto;
+}
+
+.contact-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px 56px 20px;
+  gap: 18px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 24px;
+}
+
+.social-icons a {
+  color: var(--text-secondary);
+  font-size: 20px;
+  transition: color 0.25s ease, transform 0.2s ease;
+}
+
+.social-icons a:hover {
+  color: var(--brand-blue);
+  transform: translateY(-3px);
+}
+
+.copyright {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* =========================================
+   RESPONSIVE (TABLET Y CELULAR)
+   ========================================= */
+@media (max-width: 960px) {
+  .featured-card,
+  .about-card {
+    grid-template-columns: 1fr;
+    padding: 30px;
+  }
+
+  .bento-3col {
+    grid-template-columns: 1fr;
+  }
+
+  .about-visual {
+    order: -1;
+  }
+
+  .chess-img {
+    max-height: 200px;
+  }
 }
 
 @media (max-width: 768px) {
-  
-  /* 1. Header en celular */
   .navbar {
-    padding: 15px 20px;       /* Menos margen a los lados */
+    padding: 14px 20px;
   }
 
-  .logo img {
-    height: 48px;             /* Logo más pequeño y proporcionado */
+  .logo-img {
+    height: 40px;
   }
 
-  .brand h1 {
-    font-size: 16px;          /* Letra reducida para que quede en 1 sola línea */
-    letter-spacing: 1.2px;
-  }
-
-  .nav-links {
-    display: none;            /* Oculta los enlaces de texto */
+  .brand-name {
+    font-size: 14px;
+    letter-spacing: 1px;
   }
 
   .menu-toggle {
-    display: block;           /* Muestra el icono de 3 líneas (☰) */
+    display: block;
   }
 
-  /* 2. Tarjetas apiladas en 1 sola columna hacia abajo */
-  .grid-container {
-    grid-template-columns: 1fr;  /* Convierte la cuadrícula en 1 columna */
-    padding: 10px 20px 40px 20px;
-    gap: 20px;
-  }
-
-  /* Reinicia el tamaño de todas las tarjetas para que midan igual */
-  .card-laptop,
-  .card-copywriter,
-  .card-literario,
-  .card-pichinguitos,
-  .card-ia,
-  .card-sobre-mi {
-    grid-column: auto;
-    grid-row: auto;
-    min-height: 250px;
-  }
-
-  .card-img,
-  .card-laptop .card-img {
-    max-height: 150px;
-  }
-  /* Asegura que el header permita posicionar el menú desplegable */
-  .navbar {
-    position: relative;
-  }
-
-  /* Cómo se ve el menú cuando le das clic y se abre */
-  .nav-links.active {
-    display: flex;
+  .nav-links {
+    display: none;
     position: absolute;
-    top: 100%;             /* Aparece justo debajo de la barra */
+    top: 100%;
     left: 0;
     width: 100%;
-    background-color: #121418;
-    padding: 25px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    z-index: 100;          /* Hace que quede por encima de las tarjetas */
+    background-color: var(--bg-base);
+    padding: 24px 20px;
+    border-bottom: 1px solid var(--border-subtle);
   }
 
-  /* Pone los enlaces uno debajo de otro */
-  .nav-links.active ul {
+  .nav-links.active {
+    display: block;
+  }
+
+  .nav-links ul {
     flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    width: 100%;
-  }
- 
-  /* Convierte la cuadrícula de proyectos a 1 sola columna */
-  .projects-grid {
-    grid-template-columns: 1fr;   /* <-- 1 solo cuadro a lo ancho */
-    padding: 0 20px 40px 20px;
-    gap: 20px;
+    gap: 18px;
   }
 
-  /* Ajusta el tamaño de la letra de introducción en celular para que no ocupe tanto espacio */
-  .intro-text {
-    font-family: 'Plus Jakarta Sans', sans-serif; 
+  .main-wrapper {
+    padding: 0 20px;
+  }
+
+  .hero {
+    padding: 48px 0 40px 0;
+  }
+
+  .hero-subtitle {
     font-size: 16px;
-    padding: 0 10px;
   }
 
-} 
+  .section-block {
+    padding: 40px 0;
+  }
+
+  .section-header h2 {
+    font-size: 28px;
+  }
+
+  .featured-img {
+    max-height: 220px;
+  }
+
+  .featured-content h3 {
+    font-size: 26px;
+  }
+
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
 
 
