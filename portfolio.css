@@ -132,7 +132,10 @@ img {
   font-size: 24px;
   cursor: pointer;
 }
-
+.section-block,
+.contact-card {
+  scroll-margin-top: 85px;
+}
 /* =========================================
    CONTENEDOR PRINCIPAL
    ========================================= */
